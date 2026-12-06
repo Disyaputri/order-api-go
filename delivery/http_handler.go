@@ -9,6 +9,7 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
+	"github.com/sirupsen/logrus"
 
 	"lc1-order-api/domain"
 )
@@ -19,9 +20,12 @@ type OrderHandler struct {
 }
 
 // NewRouter mendaftarkan semua endpoint Gin.
-func NewRouter(uc domain.OrderUsecase) *gin.Engine {
+// gin.New() dipakai (bukan gin.Default) supaya pencatat request bawaan diganti
+// dengan RequestLogger milik logrus; gin.Recovery() tetap menahan panic.
+func NewRouter(uc domain.OrderUsecase, log *logrus.Logger) *gin.Engine {
 	h := &OrderHandler{uc: uc}
-	r := gin.Default()
+	r := gin.New()
+	r.Use(gin.Recovery(), RequestLogger(log))
 	r.GET("/orders", h.list)
 	r.POST("/orders", h.create)
 	r.GET("/orders/:id", h.detail)

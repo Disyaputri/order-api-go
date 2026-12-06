@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
+	"github.com/sirupsen/logrus"
 
 	"lc1-order-api/domain"
 	"lc1-order-api/usecase"
@@ -59,7 +60,7 @@ func do(h http.Handler, method, path, body string) (int, string) {
 const orderJSON = `{"buyer_name":"Budi","store_name":"Toko A","item_name":"Kaos","item_qty":2}`
 
 func TestOrderEndpoints(t *testing.T) {
-	h := NewRouter(usecase.NewOrderUsecase(newFakeRepo()))
+	h := NewRouter(usecase.NewOrderUsecase(newFakeRepo()), logrus.New())
 	tests := []struct {
 		name         string
 		method, path string
@@ -93,7 +94,7 @@ func TestOrderEndpoints(t *testing.T) {
 
 // Memastikan bentuk response sesuai kontrak API.
 func TestContractShape(t *testing.T) {
-	h := NewRouter(usecase.NewOrderUsecase(newFakeRepo()))
+	h := NewRouter(usecase.NewOrderUsecase(newFakeRepo()), logrus.New())
 
 	_, body := do(h, "POST", "/orders", orderJSON)
 	var created map[string]any

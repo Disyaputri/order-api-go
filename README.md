@@ -1,4 +1,4 @@
-# Order API (Go, Gin, MySQL)
+# Order API (Go, Gin, MySQL, logrus)
 
 REST API Go + MySQL untuk mengelola order (CRUD), dengan clean architecture.
 
@@ -20,6 +20,16 @@ delivery/    router + handler HTTP
 ddl.sql      DDL tabel orders + data contoh
 main.go      menyambungkan semua lapisan
 ```
+
+## Logging
+
+Setiap request dicatat dengan logrus (metode, alamat, status, lama proses, IP).
+Level log mengikuti status: 5xx = error, 4xx = warning, lainnya = info.
+
+| Variabel | Nilai | Fungsi |
+| --- | --- | --- |
+| LOG_FORMAT | text (bawaan) atau json | bentuk keluaran log |
+| LOG_LEVEL | debug, info (bawaan), warn, error | batas level yang ditampilkan |
 
 ## Menjalankan lokal
 1. Jalankan `ddl.sql` di MySQL.
